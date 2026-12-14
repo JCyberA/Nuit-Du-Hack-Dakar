@@ -1,22 +1,22 @@
-# Nuit du Hack 2026 - Edition 2: challenge writeups
+# Nuit du Hack 2026 - Edition 2 : writeups des challenges
 
-Writeups for the two events that made up Nuit du Hack 2026 CTF: the **Jeopardy** ("Nuit du Hack", event 1) and the knockout **Tournament** ("Nuit du Hack Final", event 2). 
+Writeups pour les deux événements qui ont composé la Nuit du Hack 2026 CTF : le **Jeopardy** ("Nuit du Hack", event 1) et le **Tournament** ("Nuit du Hack Final", event 2) en élimination directe.
 
-The `Rules` entry (1 point, every player gets it for reading the rules) is excluded from both lists below: it's a formality, not a challenge.
+L'entrée `Rules` (1 point, chaque joueur l'obtient en lisant les règles) est exclue des deux listes ci-dessous : c'est une formalité, pas un challenge.
 
-**Methodology:**
-- **Jeopardy** usage = at least one real flag submission recorded against the challenge.
-- **Tournament** usage = the challenge appears in at least one bracket match's `duel_assignment` (the table that records which challenges were actually handed to which 1v1 match).
+**Méthodologie :**
+- Usage **Jeopardy** = au moins une soumission de flag réelle enregistrée sur le challenge.
+- Usage **Tournament** = le challenge apparaît dans au moins un `duel_assignment` de match du bracket (la table qui enregistre quels challenges ont réellement été attribués à quel match 1v1).
 
 ---
 
-## Jeopardy (event 1: "Nuit du Hack")
+## Jeopardy (event 1 : "Nuit du Hack")
 
-It ran as a single direct 3-hour Jeopardy with challenges gradually released.
+Il s'est déroulé comme un Jeopardy unique et direct de 3 heures, avec des challenges libérés progressivement.
 
 ![Jeopardy scoreboard](Jeopardy_scoreboard.jpeg)
 
-| Challenge | Category | Creator | Points | Writeup |
+| Challenge | Catégorie | Créateur | Points | Writeup |
 |---|---|---|---|---|
 | Human Check | DFIR | Okymi | 500 | [writeup](DFIR/HumanCheck/writeup.md) |
 | Capital One | DFIR | Okymi | 500 | [writeup](DFIR/CapitalOne/writeup.md) |
@@ -41,19 +41,19 @@ It ran as a single direct 3-hour Jeopardy with challenges gradually released.
 | Maison Valcour | Web | Loufa | 100 | [writeup](Web/maison-valcour/writeup.md) |
 | Mercuriale | Web | Loufa | 100 | [writeup](Web/mercuriale/writeup.md) |
 
-**22 challenges published (19 actually solved by players; Sandbox Escape, Heap Casino and Neural Obfuscator got zero submissions despite going live).**
+**22 challenges publiés (19 réellement résolus par des joueurs ; Sandbox Escape, Heap Casino et Neural Obfuscator n'ont reçu aucune soumission malgré leur mise en ligne).**
 
 ---
 
-## Tournament (event 2: "Nuit du Hack Final")
+## Tournament (event 2 : "Nuit du Hack Final")
 
-Single-elimination bracket (32 -> 16 -> 8 -> 4 -> 2, plus a third-place match). Unlike the Jeopardy, challenges here were assigned **per match**, not per round: each 1v1 match in a round drew its own pair of challenges from that round's pool, so two players in the same round did not necessarily face the same challenge.
+Bracket à élimination directe (32 -> 16 -> 8 -> 4 -> 2, plus un match pour la troisième place). Contrairement au Jeopardy, les challenges ici étaient attribués **par match**, pas par round : chaque match 1v1 d'un round tirait sa propre paire de challenges depuis le pool de ce round, donc deux joueurs du même round n'affrontaient pas forcément le même challenge.
 
 ![Tournament bracket](Knockout_scoreboard.jpeg)
 
-### Round of 32 (16 matches, 2 challenges drawn per match from a 7-challenge pool)
+### Round of 32 (16 matchs, 2 challenges tirés par match depuis un pool de 7 challenges)
 
-| Challenge | Category | Creator | Points | Writeup |
+| Challenge | Catégorie | Créateur | Points | Writeup |
 |---|---|---|---|---|
 | Pi Day | DFIR | Okymi | 500 | [writeup](DFIR/PiDay/writeup.md) |
 | Anti-AI Gauntlet | Misc | 610s | 400 | [writeup](Misc/anti-ai-gauntlet/writeup.md) |
@@ -64,48 +64,48 @@ Single-elimination bracket (32 -> 16 -> 8 -> 4 -> 2, plus a third-place match). 
 | Faire-Part | Web | Loufa | 100 | [writeup](Web/faire-part/writeup.md) |
 
 
-### Round of 16 (8 matches - played on LabShock, not on Kymo)
+### Round of 16 (8 matchs - joués sur LabShock, pas sur Kymo)
 
-| Challenge | Category | Creator | Points | Writeup |
+| Challenge | Catégorie | Créateur | Points | Writeup |
 |---|---|---|---|---|
-| France 2026 Offense | ICS/SCADA | LabShock | 1 | *(hosted entirely on LabShock, no writeup in this repo)* |
-| Unitronics Offense | ICS/SCADA | LabShock | 1 | *(hosted entirely on LabShock, no writeup in this repo)* |
+| France 2026 Offense | ICS/SCADA | LabShock | 1 | *(hébergé entièrement sur LabShock, pas de writeup dans ce dépôt)* |
+| Unitronics Offense | ICS/SCADA | LabShock | 1 | *(hébergé entièrement sur LabShock, pas de writeup dans ce dépôt)* |
 
-4 matches ran France 2026 Offense, the other 4 ran Unitronics Offense.
+4 matchs ont utilisé France 2026 Offense, les 4 autres Unitronics Offense.
 
-### Quarterfinal (4 matches, 1 challenge per match)
+### Quarterfinal (4 matchs, 1 challenge par match)
 
-| Challenge | Category | Creator | Points | Writeup |
+| Challenge | Catégorie | Créateur | Points | Writeup |
 |---|---|---|---|---|
 | Kymera | FullPwn | Okymi | 350 | [writeup](FullPwn/Kymera/writeup.md) |
 | Pipeline Poison | Responder | Simple0x0 | 350 | [writeup](Responder/pipeline-poison/writeup/writeup.md) |
 | Coffre-Fort | Web | Loufa | 200 | [writeup](Web/coffre-fort/writeup.md) |
-| ROP Labyrinth | Pwn | 610s | 500 | *planned for this round, never assigned to a match - no writeup* |
-| Network Ghost | DFIR | 610s | 200 | *planned for this round, never assigned to a match - no writeup* |
-| Quantum Enigma | Misc | 610s | 150 | *planned for this round, never assigned to a match - no writeup* |
+| ROP Labyrinth | Pwn | 610s | 500 | *prévu pour ce round, jamais assigné à un match - pas de writeup* |
+| Network Ghost | DFIR | 610s | 200 | *prévu pour ce round, jamais assigné à un match - pas de writeup* |
+| Quantum Enigma | Misc | 610s | 150 | *prévu pour ce round, jamais assigné à un match - pas de writeup* |
 
-### Semifinal (2 matches, 2 challenges per match)
+### Semifinal (2 matchs, 2 challenges par match)
 
-| Challenge | Category | Creator | Points | Writeup |
+| Challenge | Catégorie | Créateur | Points | Writeup |
 |---|---|---|---|---|
 | JIT Spray | Pwn | 610s | 500 | [writeup](Pwn/jit-spray/writeup.md) |
 | SSRF Tunnel | Web | 610s | 300 | [writeup](Web/ssrf-tunnel/writeup.md) |
 | Memory Phantom | DFIR | 610s | 200 | [writeup](DFIR/MemoryPhantom/writeup.md) |
 | Twisted Tea | Crypto | 610s | 200 | [writeup](Crypto/twisted-tea/writeup.md) |
 
-### Final and Third place (1 challenge, used for both matches)
+### Final et Troisième place (1 challenge, utilisé pour les deux matchs)
 
-| Challenge | Category | Creator | Points | Writeup |
+| Challenge | Catégorie | Créateur | Points | Writeup |
 |---|---|---|---|---|
 | Tower Hacking (610Towerhacking) | Active Directory | 610s | 500 | [writeup](Active%20Directory/610towerhacking/writeup.md) |
 
-**17 challenges used in the Tournament, 3,801 points across the bracket pools.**
+**17 challenges utilisés dans le Tournament, 3 801 points répartis sur les pools du bracket.**
 
-### Never released at all (still in "draft" state)
+### Jamais publiés
 
-Listed for completeness; writeups are not published since the challenge was never actually put in front of players.
+Listés pour information ; les writeups ne sont pas publiés car le challenge n'a jamais été réellement mis devant les joueurs.
 
-| Challenge | Category | Creator | Points |
+| Challenge | Catégorie | Créateur | Points |
 |---|---|---|---|
 | Mirror Gate | Responder | Simple0x0 | 500 |
 | Lattice Prison | Crypto | 610s | 250 |
@@ -117,11 +117,11 @@ Listed for completeness; writeups are not published since the challenge was neve
 
 ---
 
-## Repository layout:
+## Organisation du dépôt :
 
 ```
 Active Directory/   Binary/   Crypto/   DFIR/   FullPwn/
 Misc/   Pwn/   Responder/   Reverse/   Web/
 ```
 
-Each challenge gets its own subfolder with a `writeup.md` carrying **Category**, **Author**, and **Points** at the top, matching the live database.
+Chaque challenge a son propre sous-dossier avec un `writeup.md` portant **Catégorie**, **Auteur** et **Points** en haut, conformément à la base de données en production.
