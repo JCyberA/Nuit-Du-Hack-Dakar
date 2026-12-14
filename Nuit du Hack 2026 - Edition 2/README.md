@@ -117,9 +117,7 @@ Listed for completeness; writeups are not published since the challenge was neve
 
 ---
 
-## Repository layout
-
-Writeups are organized by their real Kymo category (not by the author/studio folder they originated from):
+## Repository layout:
 
 ```
 Active Directory/   Binary/   Crypto/   DFIR/   FullPwn/
