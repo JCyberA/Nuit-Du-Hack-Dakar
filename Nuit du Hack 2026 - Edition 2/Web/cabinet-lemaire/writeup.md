@@ -1,6 +1,8 @@
 # Cabinet Lemaire, writeup
 
-Web - 100 points
+**Catégorie :** Web
+**Points :** 100
+**Auteur :** Loufa
 
 ## Résumé
 
@@ -14,13 +16,13 @@ Le briefing parle de Maître Hélène Lemaire. La page `/equipe.php` donne l'adr
 
 On ouvre l'onglet Réseau des outils de développement (ou un proxy) et on saisit l'adresse d'Hélène sur `/mot-de-passe-oublie.php`. La page affiche seulement "un lien vient de lui être envoyé", mais la réponse de `POST /api/reset` contient :
 
-```
+```json
 {"ok":true,"message":"...","token":"3f9c...","expire":900}
 ```
 
 On ouvre `/reinitialiser.php?token=3f9c...` et on choisit un mot de passe de 10 caractères minimum. On peut aussi le faire en ligne de commande :
 
-```
+```bash
 curl -X POST -H 'Content-Type: application/json' \
      -d '{"token":"3f9c...","mdp":"Nouveau-mdp-2026"}' http://cible/api/reset/confirm
 ```

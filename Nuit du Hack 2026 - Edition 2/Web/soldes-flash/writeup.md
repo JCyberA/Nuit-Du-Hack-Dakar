@@ -1,6 +1,8 @@
 # Atelier Market, writeup
 
-Web - 200 points
+**Catégorie :** Web
+**Points :** 200
+**Auteur :** Loufa
 
 ## Résumé
 
@@ -10,7 +12,7 @@ Un code promo oublié dans un fichier JavaScript ne marche qu'une fois par compt
 
 Après création d'un compte (10 euros offerts), les pages "Panier" et "Mon compte" chargent `/static/js/panier.js`. Un commentaire de développeur y cite le code de recette :
 
-```
+```javascript
 // TODO avant la mise en production : retirer le code de recette ATELIER10 du jeu de test.
 ```
 

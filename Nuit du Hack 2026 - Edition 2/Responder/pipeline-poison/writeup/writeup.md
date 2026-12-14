@@ -1,6 +1,8 @@
-# Pipeline Poison — writeup
+# Pipeline Poison - writeup
 
 **Category:** Responder
+**Auteur :** Simple0x0
+**Points :** 350
 **Description:**
 Serveur de build ShopAPI, alerte de sécurité
 

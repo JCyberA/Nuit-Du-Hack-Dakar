@@ -1,6 +1,8 @@
-# Night Shift — writeup
+# Night Shift - writeup
 
 **Category:** Responder
+**Auteur :** Simple0x0
+**Points :** 350
 **Description**
 TeamWiki, alerte de supervision
 

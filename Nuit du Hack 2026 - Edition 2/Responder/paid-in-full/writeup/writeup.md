@@ -1,6 +1,8 @@
-# Paid in Full — writeup
+# Paid in Full - writeup
 
 **Category:** Responder
+**Auteur :** Simple0x0
+**Points :** 200
 **Description :**
 KioskPay, rapport d'incident
 

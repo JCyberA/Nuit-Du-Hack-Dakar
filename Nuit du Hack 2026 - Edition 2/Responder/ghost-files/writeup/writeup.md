@@ -1,6 +1,8 @@
-# Ghost Files — writeup
+# Ghost Files - writeup
 
 **Category:** Responder
+**Author:** Simple0x0
+**Points:** 200
 **Description:**
 Atlas Logistics, security alert
 Our monitoring flagged unusual night-time requests to our intranet server. We believe the attacker may now hold sensitive company data.

@@ -1,6 +1,8 @@
 # Faire-Part, writeup
 
-Web - 100 points
+**Catégorie :** Web
+**Points :** 100
+**Auteur :** Loufa
 
 ## Résumé
 
@@ -10,7 +12,7 @@ L'aperçu de l'invitation met le texte du client dans un template Jinja2 sans le
 
 La page "Personnaliser" a un champ de texte et indique les variables disponibles : `{{ maries }}`, `{{ date }}`, `{{ lieu }}`, `{{ prenom_invite }}`. C'est la syntaxe de Jinja2. On teste :
 
-```
+```text
 {{ 7*7 }}
 ```
 
@@ -20,7 +22,7 @@ L'aperçu affiche `49`, donc le texte est évalué par le serveur.
 
 Les payloads classiques sont refusés (`config`, `popen`, `flag`, ...). Le filtre ne regarde que le texte envoyé. Jinja permet de coller des chaînes avec `~`, donc on peut écrire le nom de la variable en deux morceaux. Le drapeau est dans les variables d'environnement du processus :
 
-```
+```text
 {{ lipsum.__globals__['os'].environ['FL'~'AG'] }}
 ```
 

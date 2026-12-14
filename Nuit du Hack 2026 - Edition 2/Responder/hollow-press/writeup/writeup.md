@@ -1,6 +1,8 @@
-# Hollow Press — writeup
+# Hollow Press - writeup
 
 **Category :** Responder
+**Auteur :** Simple0x0
+**Points :** 200
 **Description :**
 Kora Design Studio, ticket d'incident
 

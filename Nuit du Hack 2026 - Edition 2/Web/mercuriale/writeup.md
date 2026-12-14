@@ -1,6 +1,8 @@
 # Mercuriale, writeup
 
-Web - 100 points
+**Catégorie :** Web
+**Points :** 100
+**Auteur :** Loufa
 
 ## Résumé
 
@@ -14,13 +16,13 @@ La page `/apercu` demande l'adresse d'une page produit et affiche son titre et s
 
 On essaie d'abord l'adresse évidente :
 
-```
+```text
 http://localhost:9000/
 ```
 
 Réponse : "Cette adresse est interne au serveur et ne peut pas être consultée." Le filtre compare du texte. Le même hôte peut s'écrire autrement :
 
-```
+```text
 http://127.1:9000/
 http://0.0.0.0:9000/
 http://2130706433:9000/

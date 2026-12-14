@@ -1,6 +1,6 @@
-# Writeup — Pi Day
+# Writeup - Pi Day
 
-**Auteur** : okymi · **Événement** : Nuit Du Hack 2026 · **Catégorie** : Forensics / DFIR
+**Auteur** : okymi · **Événement** : Nuit Du Hack 2026 · **Catégorie** : Forensics / DFIR · **Points** : 500
 
 
 
@@ -15,42 +15,42 @@ les artefacts Sysmon, proxy et DNS.
 
 ## Résolution étape par étape
 
-### Étape 1 — Alerte SIEM et contexte (ticket)
+### Étape 1 - Alerte SIEM et contexte (ticket)
 
 `ticket_KYM-IR-2026-0314.txt` : alerte SIEM à **16:30:00 UTC** (Q19), analyste **kaito** (Q20),
 poste `KYM-WS-0211.kymera.ndh` (Q1), utilisateur `jbernard`.
 
-### Étape 2 — Vecteur initial : HTML smuggling (proxy + Sysmon EID 11)
+### Étape 2 - Vecteur initial : HTML smuggling (proxy + Sysmon EID 11)
 
 **Proxy** : GET `Facture_KYMERA_Mars2026.html` depuis `factures-kymera.certifa.cc`
 → MIME `text/html` mais contenu smuggle un ZIP JavaScript decode.
 Sysmon EID 11 : fichier `.html` suivi d'une DLL créée dans `%TEMP%`.
 Nom du fichier de phishing : **Facture_KYMERA_Mars2026.html** (Q2).
 
-### Étape 3 — PikaBot via regsvr32 (Sysmon EID 1, 8)
+### Étape 3 - PikaBot via regsvr32 (Sysmon EID 1, 8)
 
-**Sysmon EID 1** : `cmd.exe → regsvr32.exe /s <dll>` — LOLBin **regsvr32.exe** (Q3).
+**Sysmon EID 1** : `cmd.exe → regsvr32.exe /s <dll>` - LOLBin **regsvr32.exe** (Q3).
 **Sysmon EID 8** (CreateRemoteThread) : source `wermgr.exe` → cible PID **4488** (Q4).
 Première IP C2 PikaBot dans Sysmon EID 3 et DNS : **91.199.212.50** (Q5).
 
-### Étape 4 — Persistance PikaBot (schtasks)
+### Étape 4 - Persistance PikaBot (schtasks)
 
 `schtasks_query.txt` : tâche **MicrosoftEdgeUpdateTaskMachineCore** (Q6),
 exécution à démarrage, pointe vers DLL dans `%LocalAppData%`.
 
-### Étape 5 — Cobalt Strike (proxy + memory strings)
+### Étape 5 - Cobalt Strike (proxy + memory strings)
 
 **Proxy** : première entrée `cdn-telemetry.office365-sync.cc` à **15:22:49 UTC** (Q7)
 → domaine C2 CS (Q8).
 
 `spoolsv_beacon_strings.txt` :
 - `C2Server: cdn-telemetry.office365-sync.cc`
-- `Watermark: 1397121221` (Q10 — attribut l'acteur)
+- `Watermark: 1397121221` (Q10 - attribut l'acteur)
 - `PipeName: simple0x0_pipe` → alias **simple0x0** (Q11)
 
-**Sysmon EID 8** : `wermgr.exe → spoolsv.exe` injection — processus cible **spoolsv.exe** (Q9).
+**Sysmon EID 8** : `wermgr.exe → spoolsv.exe` injection - processus cible **spoolsv.exe** (Q9).
 
-### Étape 6 — Dump LSASS (Sysmon EID 1, 10, 11)
+### Étape 6 - Dump LSASS (Sysmon EID 1, 10, 11)
 
 **Sysmon EID 1** :
 `rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump 744 C:\Users\jbernard\AppData\Local\Temp\~svc.dmp full`
@@ -60,23 +60,23 @@ Chemin dump : **C:\Users\jbernard\AppData\Local\Temp\~svc.dmp** (Q13).
 
 **Sysmon EID 10** (ProcessAccess) : lsass ciblé par `rundll32` → confirme.
 
-Corrélation PsExec ultérieure : `PsExec.exe … -u KYMERA\kaito` →
+Corrélation PsExec ultérieure : `PsExec.exe ... -u KYMERA\kaito` →
 compte ciblé **kaito** (Q15).
 
-### Étape 7 — SharpHound (Sysmon EID 1)
+### Étape 7 - SharpHound (Sysmon EID 1)
 
 **Sysmon EID 1** :
 `svchost.exe -c All --zipfilename ad_recon_0314.zip`
 
 Commande complète (Q21), nom du zip produit **ad_recon_0314.zip** (Q16).
 
-### Étape 8 — Mouvement latéral PsExec (Sysmon EID 1, 3)
+### Étape 8 - Mouvement latéral PsExec (Sysmon EID 1, 3)
 
-**Sysmon EID 1** : `PsExec.exe \\SRV-BACKUP-01.kymera.ndh -u KYMERA\kaito …`
+**Sysmon EID 1** : `PsExec.exe \\SRV-BACKUP-01.kymera.ndh -u KYMERA\kaito ...`
 Outil **PsExec.exe** (Q18), cible **SRV-BACKUP-01.kymera.ndh** (Q17).
 EID 3 confirme connexion port 445.
 
-### Étape 9 — Deuxième utilisateur et DNS
+### Étape 9 - Deuxième utilisateur et DNS
 
 **Proxy** : IP `10.20.14.77` → GET `https://factures-kymera.certifa.cc/`
 sans télécharger le payload (Q22).

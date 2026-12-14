@@ -1,6 +1,8 @@
 # Nexus, writeup
 
-Web - 300 points
+**Catégorie :** Web
+**Points :** 300
+**Auteur :** Loufa
 
 ## Résumé
 
@@ -10,7 +12,7 @@ Une source map oubliée en production montre une route cachée de fusion de pré
 
 La page d'accueil charge `/static/js/app.min.js`. Sa dernière ligne indique :
 
-```
+```javascript
 //# sourceMappingURL=app.min.js.map
 ```
 
@@ -20,7 +22,7 @@ La source map contient le code d'origine du front. Deux fichiers sont utiles : `
 
 1. Pollution de prototype. Avec le compte de démonstration (`demo@nexus-supervision.ndh` / `demo-2026`), on envoie un objet dont la clé est `__proto__` :
 
-```
+```text
 POST /api/settings/merge
 {"__proto__": {"isAdmin": true}}
 ```
@@ -29,7 +31,7 @@ La fusion récursive écrit dans `Object.prototype`. L'objet utilisateur ne déf
 
 2. Injection de commande. L'outil "Test de connexion à un agent" exécute `nc -zv -w 3 HOTE 8000`. L'espace, `;`, `|`, `&`, `` ` ``, le retour à la ligne, `<`, `>` et `\` sont refusés, mais pas `$()` ni `${IFS}` :
 
-```
+```text
 /admin?hote=$(printenv${IFS}FLAG)
 ```
 
