@@ -1,9 +1,9 @@
 # Nuit Du Hack Dakar
 
-Challenge writeups from the Nuit du Hack Dakar CTF events.
+Writeups des challenges des événements CTF Nuit du Hack Dakar.
 
-## Editions
+## Éditions
 
-- [**Nuit du Hack 2026 - Edition 2**](Nuit%20du%20Hack%202026%20-%20Edition%202/README.md) - Jeopardy + knockout Tournament, 36 challenges played across DFIR, Web, Pwn, Crypto, Reverse, Active Directory, FullPwn, Responder, Misc and Binary.
+- [**Nuit du Hack 2026 - Edition 2**](Nuit%20du%20Hack%202026%20-%20Edition%202/README.md) - Jeopardy + Tournament en élimination directe, 36 challenges joués répartis entre DFIR, Web, Pwn, Crypto, Reverse, Active Directory, FullPwn, Responder, Misc et Binary.
 
-Each edition's folder has its own README with the full challenge lists (category, creator, points) and links to every writeup.
+Chaque dossier d'édition a son propre README avec la liste complète des challenges (catégorie, créateur, points) et des liens vers chaque writeup.
